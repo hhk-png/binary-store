@@ -40,7 +40,7 @@ export function stringToArrayBuffer(str: string): ArrayBuffer {
   }
   else {
     // string
-    return new TextEncoder().encode(trimmed).buffer
+    return new TextEncoder().encode(trimmed).buffer as ArrayBuffer
   }
 }
 
