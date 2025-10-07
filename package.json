@@ -1,0 +1,56 @@
+{
+  "name": "binary-store",
+  "type": "module",
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.9.0",
+  "description": "",
+  "author": "hhk-png <fangluoabc@163.com>",
+  "license": "MIT",
+  "keywords": [],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "node": {
+        "import": "./dist/index.js",
+        "require": "./dist/index.js",
+        "default": "./dist/index.js"
+      },
+      "browser": {
+        "import": "./dist/index.js",
+        "require": "./dist/index.js",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "main": "dist/index.js",
+  "module": "./src/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "test": "vitest",
+    "coverage": "vitest --coverage",
+    "build": "tsdown --clean --dts",
+    "prepare": "simple-git-hooks",
+    "tsc": "tsc --noEmit",
+    "lint": "eslint . --fix --cache"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^5.4.1",
+    "@types/node": "^24.7.0",
+    "@vitest/coverage-v8": "^3.1.2",
+    "eslint": "^9.37.0",
+    "lint-staged": "^15.2.5",
+    "simple-git-hooks": "^2.11.1",
+    "tsdown": "^0.15.6",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm lint-staged"
+  },
+  "lint-staged": {
+    "*": "eslint . --fix --cache"
+  }
+}
