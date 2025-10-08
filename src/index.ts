@@ -1,1 +1,2 @@
-export { loadBinary } from './binaryStore'
+export * from './arrayBufferAs'
+export * from './toArrayBuffer'
